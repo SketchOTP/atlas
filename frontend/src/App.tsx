@@ -1,5 +1,6 @@
 import { ChatInterface } from './features/chat/ChatInterface'
 import { DashboardEngine } from './features/dashboard/DashboardEngine'
+import { ArchitectPlugin } from './plugins/Architect/index.jsx'
 
 function App() {
   return (
@@ -17,11 +18,12 @@ function App() {
           <code className="text-zinc-300">127.0.0.1:8000</code>.
         </p>
       </header>
-      <main className="grid flex-1 gap-6 lg:grid-cols-2">
+      <main className="grid flex-1 gap-6 lg:grid-cols-3">
         <div className="rounded-lg border border-zinc-800 bg-zinc-900/50 p-6">
           <DashboardEngine />
         </div>
         <ChatInterface />
+        <ArchitectPlugin />
       </main>
     </div>
   )
