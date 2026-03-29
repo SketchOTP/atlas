@@ -14,7 +14,7 @@
 **Outcome:** COMPLETE
 **Blockers logged to memory:** no
 **PR opened:** no (no `git remote`)
-**Commit hash:** `84e6f57` (tip after json import fix); feature commits `04a89e0`, `46bb836`, `00acc5f`
+**Commit hash:** `13457b2` (governance tip); feature chain `04a89e0` → `46bb836` → `00acc5f` → `84e6f57`
 **Notes:** Architect chat uses system + one user message with full history and LM temperature **0.3**. Run `pytest` from `backend/` (10 tests). Next: backlog empty until new directive.
 
 ### Session S-011 — 2026-03-29
