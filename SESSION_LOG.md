@@ -14,7 +14,7 @@
 **Outcome:** COMPLETE
 **Blockers logged to memory:** no
 **PR opened:** no (no `git remote`)
-**Commit hash:** (see `git log -1 --oneline` on `D005-realtime-data-layer`)
+**Commit hash:** `5c64397`
 **Notes:** WebSocket uses `websocket.app.state` (no `Request` param). TestClient requires `with TestClient(app)` for lifespan. Next: D006 dashboard UI.
 
 ### Session S-005 — 2026-03-29
