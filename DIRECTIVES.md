@@ -37,11 +37,16 @@
 - **Shipped:** Recharts live line chart + radial dial; `DashboardEngine` wired to **`WS /api/ws/stream`** (`useAtlasWebSocket`, `wsTypes`); `getApiOrigin` / `getWsUrl` via `VITE_API_ORIGIN` (`frontend/src/lib/atlasEnv.ts`, `frontend/.env.example`); `App.tsx` shell layout.
 - **Closed:** 2026-03-29
 
+### D007 — Implement Plugin Lifecycle Management
+- **Taskmaster:** task `7` — `done`
+- **Shipped:** Alembic **`d007`** (`plugins.last_health_at`, `last_error`, `updated_at`); `PluginRecord` ORM; `app/db/session.py` (`get_db`, `get_engine`); **`PluginManager`** (`load`, `unload`, `update`, `health_check`); **`GET /api/plugins/`** merges disk manifests with registry; **`POST /api/plugins/{id}/load|unload|update`**, **`GET /api/plugins/{id}/health`**; **`POST .../run`** returns **403** when registry row has `enabled=false`. Backend-only (no frontend / no WebSocket lifecycle events).
+- **Closed:** 2026-03-29 (`694cbc1`)
+
 ---
 
 ## 🔄 In Progress
 
-*(none — pick up D007 when ready)*
+*(none — pick up D008 when ready)*
 
 ---
 
@@ -49,7 +54,6 @@
 
 | Directive | Taskmaster | Title |
 |-----------|------------|--------|
-| D007 | 7 | Implement Plugin Lifecycle Management |
 | D008 | 8 | Create Local Data Storage Service |
 | D009 | 9 | Build AI Chat Interface |
 | D010 | 10 | End-to-End Integration Testing |

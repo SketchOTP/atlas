@@ -30,8 +30,12 @@ Core SQLite tables: `log_entries`, `plugins`, `shell_kv` (local key-value — no
 ### Plugins (subprocess sandbox)
 
 - Root directory: `backend/plugins/` by default, or override with `ATLAS_PLUGINS_ROOT` (relative to `backend/`).
-- **`GET /api/plugins/`** — list manifests from disk.
-- **`POST /api/plugins/{plugin_id}/run`** — JSON body `{ "input": { ... } }`; runs `python -m app.plugins.worker_main` so plugin code cannot crash the API process. Timeout: `ATLAS_PLUGIN_RUN_TIMEOUT_SECONDS` (default 30).
+- **`GET /api/plugins/`** — list manifests from disk merged with SQLite registry fields (`enabled`, `last_health_at`, `last_error`; no row ⇒ `enabled` treated as on).
+- **`POST /api/plugins/{plugin_id}/load`** — validate manifest, upsert registry with `enabled=true`.
+- **`POST /api/plugins/{plugin_id}/unload`** — set `enabled=false` (404 if never registered).
+- **`POST /api/plugins/{plugin_id}/update`** — re-read manifest; refresh stored metadata in `config_json`.
+- **`GET /api/plugins/{plugin_id}/health`** — cheap manifest check; updates `last_health_at` / `last_error` when a registry row exists.
+- **`POST /api/plugins/{plugin_id}/run`** — JSON body `{ "input": { ... } }`; runs `python -m app.plugins.worker_main` so plugin code cannot crash the API process. Returns **403** if the plugin is unloaded in the registry. Timeout: `ATLAS_PLUGIN_RUN_TIMEOUT_SECONDS` (default 30).
 - Bundled sample: `backend/plugins/example_echo/`. See `backend/plugins/README.md`.
 
 ### LM Studio chat (AI adapter)
@@ -72,7 +76,7 @@ The API allows CORS from the Vite dev origin above.
 | `backend/app/core/` | Core shell (later directives) |
 | `backend/app/ai/` | LM Studio `AIClient` (chat + stream) |
 | `backend/app/realtime/` | `WebSocketManager` + push message schemas |
-| `backend/app/plugins/` | Plugin engine (`PluginEngine`, worker IPC) |
+| `backend/app/plugins/` | Plugin engine (`PluginEngine`, `PluginManager`, worker IPC) |
 | `backend/plugins/` | On-disk plugin folders + `example_echo` |
 | `backend/app/api/` | HTTP routers |
 | `frontend/src/features/dashboard/` | Dashboard UI (`DashboardEngine`, Recharts, WebSocket hook) |
