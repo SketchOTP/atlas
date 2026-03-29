@@ -1,3 +1,4 @@
+import { ChatInterface } from './features/chat/ChatInterface'
 import { DashboardEngine } from './features/dashboard/DashboardEngine'
 
 function App() {
@@ -11,12 +12,16 @@ function App() {
           Local dashboard shell
         </h1>
         <p className="mt-2 max-w-xl text-sm leading-relaxed text-zinc-400">
-          Dashboard engine: live chart (Recharts) and dial react to WebSocket events. Run the
-          FastAPI backend and set <code className="text-zinc-300">VITE_API_ORIGIN</code> if needed.
+          Dashboard charts and AI chat share the same local API. Run FastAPI + LM Studio; set{' '}
+          <code className="text-zinc-300">VITE_API_ORIGIN</code> if the backend is not on{' '}
+          <code className="text-zinc-300">127.0.0.1:8000</code>.
         </p>
       </header>
-      <main className="flex flex-1 flex-col gap-4 rounded-lg border border-zinc-800 bg-zinc-900/50 p-6">
-        <DashboardEngine />
+      <main className="grid flex-1 gap-6 lg:grid-cols-2">
+        <div className="rounded-lg border border-zinc-800 bg-zinc-900/50 p-6">
+          <DashboardEngine />
+        </div>
+        <ChatInterface />
       </main>
     </div>
   )
