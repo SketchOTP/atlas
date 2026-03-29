@@ -14,7 +14,7 @@
 **Outcome:** COMPLETE
 **Blockers logged to memory:** no
 **PR opened:** no (no `git remote`)
-**Commit hash:** (see `git log -1 --oneline` on `D002-core-shell-initialization`)
+**Commit hash:** `5bc1af5`
 **Notes:** `shell_kv` replaces PRD “users” table for local prefs. LM Studio probe is best-effort; API stays up if offline. Next: D003 plugin engine architecture.
 
 ### Session S-002 — 2026-03-29
