@@ -46,19 +46,24 @@ Core SQLite tables: `log_entries`, `plugins`, `shell_kv` (local key-value — no
 - **`WS /api/ws/stream`** — after connect, server sends **`system.status`** (`lm_studio_reachable`, `chat_model`), then periodic **`system.ping`** (interval `ATLAS_WS_HEARTBEAT_INTERVAL_SECONDS`, default 30s).
 - Outbound kinds: `system.ping`, `system.status`, `plugin.event`, `ai.delta` (use `WebSocketManager.emit_*` from the app process).
 - Client → server: JSON `{"kind":"client.pong","ts":...}` (optional).
-- From the Vite app: `new WebSocket(\`ws://${host}:8000/api/ws/stream\`)` (adjust host/port).
+- From the Vite app: use **`getWsUrl()`** in `frontend/src/lib/atlasEnv.ts` (builds `ws://` / `wss://` from the same origin as the REST API). Override the API origin with **`VITE_API_ORIGIN`** (see `frontend/.env.example`; default in code is `http://127.0.0.1:8000`).
 
 ## Frontend (Vite + React + TypeScript)
 
 ```bash
 cd frontend
 npm install
+cp .env.example .env   # optional — set VITE_API_ORIGIN if the API is not on 127.0.0.1:8000
 npm run dev
 ```
 
 - UI: [http://127.0.0.1:5173](http://127.0.0.1:5173)
 
 The API allows CORS from the Vite dev origin above.
+
+### Dashboard engine
+
+- **`DashboardEngine`** (`frontend/src/features/dashboard/`) connects to **`/api/ws/stream`**, appends chart points on each **`system.ping`**, and updates the metric dial when **`plugin.event`** includes a numeric **`data.value`**. **Send pong** emits **`client.pong`** for manual testing.
 
 ## Layout
 
@@ -70,8 +75,9 @@ The API allows CORS from the Vite dev origin above.
 | `backend/app/plugins/` | Plugin engine (`PluginEngine`, worker IPC) |
 | `backend/plugins/` | On-disk plugin folders + `example_echo` |
 | `backend/app/api/` | HTTP routers |
-| `frontend/src/features/dashboard/` | Dashboard UI modules |
-| `frontend/src/lib/realtime.ts` | WebSocket helper stub |
+| `frontend/src/features/dashboard/` | Dashboard UI (`DashboardEngine`, Recharts, WebSocket hook) |
+| `frontend/src/lib/atlasEnv.ts` | `VITE_API_ORIGIN`, `getWsUrl()` for the stream |
+| `frontend/src/lib/realtime.ts` | Thin `openDashboardSocket(url)` helper |
 
 ## Governance
 

@@ -32,11 +32,16 @@
 - **Shipped:** `WebSocketManager` (`broadcast_model`, `emit_plugin_event`, `emit_ai_delta`, heartbeat loop); Pydantic WS payloads (`system.ping`, `system.status`, `plugin.event`, `ai.delta`, `client.pong`); **`WS /api/ws/stream`**; `app.state.ws_manager`; setting `ATLAS_WS_HEARTBEAT_INTERVAL_SECONDS`.
 - **Closed:** 2026-03-29
 
+### D006 — Develop Dashboard UI Engine
+- **Taskmaster:** task `6` — `done`
+- **Shipped:** Recharts live line chart + radial dial; `DashboardEngine` wired to **`WS /api/ws/stream`** (`useAtlasWebSocket`, `wsTypes`); `getApiOrigin` / `getWsUrl` via `VITE_API_ORIGIN` (`frontend/src/lib/atlasEnv.ts`, `frontend/.env.example`); `App.tsx` shell layout.
+- **Closed:** 2026-03-29
+
 ---
 
 ## 🔄 In Progress
 
-*(none — pick up D006 when ready)*
+*(none — pick up D007 when ready)*
 
 ---
 
@@ -44,7 +49,6 @@
 
 | Directive | Taskmaster | Title |
 |-----------|------------|--------|
-| D006 | 6 | Develop Dashboard UI Engine |
 | D007 | 7 | Implement Plugin Lifecycle Management |
 | D008 | 8 | Create Local Data Storage Service |
 | D009 | 9 | Build AI Chat Interface |

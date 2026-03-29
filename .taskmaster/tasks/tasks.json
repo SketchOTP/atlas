@@ -79,8 +79,9 @@
         "dependencies": [
           "5"
         ],
-        "status": "pending",
-        "subtasks": []
+        "status": "done",
+        "subtasks": [],
+        "updatedAt": "2026-03-29T22:45:00.000Z"
       },
       {
         "id": "7",
@@ -137,7 +138,7 @@
     ],
     "metadata": {
       "version": "1.0.0",
-      "lastModified": "2026-03-29T21:25:06.748Z",
+      "lastModified": "2026-03-29T21:27:08.569Z",
       "taskCount": 10,
       "completedCount": 5,
       "tags": [
