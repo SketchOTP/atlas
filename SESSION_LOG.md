@@ -14,7 +14,7 @@
 **Outcome:** COMPLETE
 **Blockers logged to memory:** no
 **PR opened:** no (no `git remote`)
-**Commit hash:** (see `git log -1 --oneline` on branch `D001-initialize-project-structure`)
+**Commit hash:** `6d714b7`
 **Notes:** Taskmaster `parse_prd` required LM Studio / OpenAI-compatible config; Alembic needs `backend/data/` (created in `env.py` + app lifespan). Next: D002 core shell.
 
 ### Session S-001 — 2026-03-29
