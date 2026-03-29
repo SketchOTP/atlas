@@ -21,6 +21,16 @@ uvicorn app.main:app --reload
 - API: [http://127.0.0.1:8000](http://127.0.0.1:8000)
 - Health: [http://127.0.0.1:8000/api/health](http://127.0.0.1:8000/api/health)
 
+### Integration tests (pytest)
+
+From `backend/` after `pip install -r requirements.txt`:
+
+```bash
+pytest
+```
+
+Uses a **temporary** SQLite file and config (via `ATLAS_DATABASE_URL`, `ATLAS_ALEMBIC_URL`, `ATLAS_ATLAS_CONFIG_PATH` in the test fixtures). **LM Studio is not required** — chat tests monkeypatch `AIClient`. Covers Definition-of-Done wiring: core status, plugin discovery/run, WebSocket `plugin.event`, chat + history HTTP.
+
 Optional: copy `.env.example` to `backend/.env` and set `ATLAS_DATABASE_URL` / `ATLAS_CONFIG_PATH` if you need non-default paths.
 
 On first startup the API creates `backend/data/atlas.config.json` (see `backend/config/atlas.config.example.json`). It probes LM Studio at `GET {base_url}/models` and exposes **`GET /api/core/status`** with `lm_studio_reachable`. The process still starts if LM Studio is down.
@@ -85,6 +95,7 @@ The API allows CORS from the Vite dev origin above.
 | `backend/app/datastore/` | `DataStore` local CRUD (projects, logs, plugin configs, AI history) |
 | `backend/app/plugins/` | Plugin engine (`PluginEngine`, `PluginManager`, worker IPC) |
 | `backend/plugins/` | On-disk plugin folders + `example_echo` |
+| `backend/tests/` | Pytest integration suite (`pytest` from `backend/`) |
 | `backend/app/api/` | HTTP routers |
 | `frontend/src/features/chat/` | **`ChatInterface`** (SSE chat + SQLite history) |
 | `frontend/src/features/dashboard/` | Dashboard UI (`DashboardEngine`, Recharts, WebSocket hook) |

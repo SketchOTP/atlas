@@ -5,6 +5,18 @@
 
 ## Sessions
 
+### Session S-011 — 2026-03-29
+**Directive:** D010 — End-to-End Integration Testing
+**Taskmaster Task ID:** 10
+**Branch:** D010-end-to-end-integration-tests
+**Files modified:** `backend/alembic/env.py`, `backend/alembic/versions/d008_data_storage_tables.py`, `backend/app/datastore/store.py`, `backend/requirements.txt`, `DIRECTIVES.md`, `README.md`, `SESSION_LOG.md`, `.taskmaster/tasks/tasks.json`
+**Files created:** `backend/pytest.ini`, `backend/tests/conftest.py`, `backend/tests/test_atlas_integration.py`
+**Outcome:** COMPLETE
+**Blockers logged to memory:** no
+**PR opened:** no (no `git remote`)
+**Commit hash:** `537d47d` (suite); includes `7b1f306` SQLite d008 batch FK fix
+**Notes:** Run `pytest` from `backend/`. Optional env **`ATLAS_ALEMBIC_URL`** overrides Alembic DB URL for tooling/tests. Initial directive queue complete.
+
 ### Session S-010 — 2026-03-29
 **Directive:** D009 — Build AI Chat Interface
 **Taskmaster Task ID:** 9

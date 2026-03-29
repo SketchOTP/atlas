@@ -52,19 +52,22 @@
 - **Shipped:** **`ChatInterface`** (`frontend/src/features/chat/ChatInterface.tsx`) — SSE streaming **`POST /api/ai/chat`**, loads/saves turns via **`GET /api/ai/history`** + **`POST /api/ai/history`** (`DataStore.append_ai_messages_batch`); client validation (32k chars/user message); **`check_ai_chat_rate_limit`** (2s / IP on **`app.state`**, chat only). **`App.tsx`** two-column layout with dashboard. Schemas: **`AiHistoryAppendRequest`**, **`AiHistoryItemResponse`**.
 - **Closed:** 2026-03-29 (`4e1820b`)
 
+### D010 — End-to-End Integration Testing
+- **Taskmaster:** task `10` — `done`
+- **Shipped:** **`pytest`** integration suite (`backend/tests/`) — isolated temp SQLite via **`ATLAS_DATABASE_URL`** + **`ATLAS_ALEMBIC_URL`** (Alembic **`env.py`** override); **`TestClient`** exercises health, core status, plugin list/run, WebSocket **`system.status`** + **`plugin.event`**, AI chat ( **`AIClient`** monkeypatched — no real LM Studio), chat history HTTP roundtrip. **`pytest.ini`**, **`fix`** SQLite **`d008`** `log_entries` FK via **`batch_alter_table`**; **`DataStore.list_ai_history`** tie-break on **`id`** for stable ordering.
+- **Closed:** 2026-03-29 (`537d47d`)
+
 ---
 
 ## 🔄 In Progress
 
-*(none — pick up D010 when ready)*
+*(none — backlog below)*
 
 ---
 
 ## 📋 Queued
 
-| Directive | Taskmaster | Title |
-|-----------|------------|--------|
-| D010 | 10 | End-to-End Integration Testing |
+*(empty — pull next work from Backlog or Taskmaster.)*
 
 ---
 
