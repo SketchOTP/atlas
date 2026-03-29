@@ -71,7 +71,7 @@ def test_websocket_system_status_then_plugin_event(client):
         assert second["data"].get("value") == 42.0
 
 
-async def _fake_chat_complete(self, messages, model=None):
+async def _fake_chat_complete(self, messages, model=None, temperature=None):
     """Stub LM Studio non-stream response."""
     return ("Integration OK", "integration-mock")
 
@@ -142,6 +142,36 @@ def test_ai_history_roundtrip(client, monkeypatch):
     assert rows[-2]["content"] == "store me"
     assert rows[-1]["role"] == "assistant"
     assert rows[-1]["content"] == "stored"
+
+
+def test_architect_project_crud_and_chat_mocked(client, monkeypatch):
+    """Architect CRUD + chat uses system+history user message and mocked LM (no real LM Studio)."""
+    monkeypatch.setattr(AIClient, "chat_complete", _fake_chat_complete)
+
+    create = client.post("/api/architect/projects", json={"name": "Roadmap"})
+    assert create.status_code == 200
+    pid = create.json()["id"]
+
+    listed = client.get("/api/architect/projects")
+    assert listed.status_code == 200
+    assert any(p["id"] == pid for p in listed.json())
+
+    chat = client.post(
+        f"/api/architect/projects/{pid}/chat",
+        json={"content": "What is the next step?"},
+    )
+    assert chat.status_code == 200
+    assert chat.json().get("content") == "Integration OK"
+
+    msgs = client.get(f"/api/architect/projects/{pid}/messages")
+    assert msgs.status_code == 200
+    rows = msgs.json()
+    assert len(rows) >= 2
+    assert rows[-2]["role"] == "user"
+    assert rows[-1]["role"] == "assistant"
+
+    deleted = client.delete(f"/api/architect/projects/{pid}")
+    assert deleted.status_code == 200
 
 
 def test_definition_of_done_surface_area():

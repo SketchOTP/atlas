@@ -70,15 +70,18 @@ class AIClient:
         messages: list[dict[str, str]],
         *,
         model: str | None = None,
+        temperature: float | None = None,
     ) -> tuple[str, str]:
         """POST non-streaming chat completion; return (content, model_used)."""
         use_model = self._resolve_model(model)
         url = f"{self._base}/chat/completions"
-        payload = {
+        payload: dict[str, Any] = {
             "model": use_model,
             "messages": messages,
             "stream": False,
         }
+        if temperature is not None:
+            payload["temperature"] = temperature
         async with httpx.AsyncClient(timeout=self._timeout) as client:
             response = await client.post(url, json=payload, headers=self._headers())
             response.raise_for_status()
