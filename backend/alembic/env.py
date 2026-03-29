@@ -1,5 +1,6 @@
 """Alembic migration environment for Atlas (SQLite)."""
 
+import os
 from logging.config import fileConfig
 import sys
 from pathlib import Path
@@ -37,7 +38,10 @@ def run_migrations_offline() -> None:
 def run_migrations_online() -> None:
     """Apply migrations using a live engine."""
     Path("data").mkdir(parents=True, exist_ok=True)
-    section = config.get_section(config.config_ini_section) or {}
+    section = dict(config.get_section(config.config_ini_section) or {})
+    override_url = os.environ.get("ATLAS_ALEMBIC_URL")
+    if override_url:
+        section["sqlalchemy.url"] = override_url
     connectable = engine_from_config(
         section,
         prefix="sqlalchemy.",
