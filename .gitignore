@@ -1,5 +1,4 @@
 repomix-output.xml
-.taskmaster/tasks/tasks.json
 
 # Logs
 logs
@@ -10,6 +9,14 @@ yarn-error.log*
 dev-debug.log
 # Dependency directories
 node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+backend/data/
+*.db
+
+# Builds
+frontend/dist/
 # Environment variables
 .env
 # Editor directories and files

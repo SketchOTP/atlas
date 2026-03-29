@@ -1,22 +1,25 @@
 {
   "models": {
     "main": {
-      "provider": "anthropic",
-      "modelId": "claude-sonnet-4-20250514",
+      "provider": "openai",
+      "modelId": "qwen3.5-4b",
       "maxTokens": 64000,
-      "temperature": 0.2
+      "temperature": 0.2,
+      "baseURL": "http://127.0.0.1:1234/v1"
     },
     "research": {
-      "provider": "perplexity",
-      "modelId": "sonar",
+      "provider": "openai",
+      "modelId": "qwen3.5-4b",
       "maxTokens": 8700,
-      "temperature": 0.1
+      "temperature": 0.1,
+      "baseURL": "http://127.0.0.1:1234/v1"
     },
     "fallback": {
-      "provider": "anthropic",
-      "modelId": "claude-3-7-sonnet-20250219",
+      "provider": "openai",
+      "modelId": "qwen3.5-2b",
       "maxTokens": 120000,
-      "temperature": 0.2
+      "temperature": 0.2,
+      "baseURL": "http://127.0.0.1:1234/v1"
     }
   },
   "global": {
@@ -25,7 +28,7 @@
     "defaultNumTasks": 10,
     "defaultSubtasks": 5,
     "defaultPriority": "medium",
-    "projectName": "Task Master",
+    "projectName": "Atlas",
     "ollamaBaseURL": "http://localhost:11434/api",
     "bedrockBaseURL": "https://bedrock.us-east-1.amazonaws.com",
     "responseLanguage": "English",

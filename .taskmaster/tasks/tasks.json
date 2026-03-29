@@ -1,0 +1,144 @@
+{
+  "master": {
+    "tasks": [
+      {
+        "id": "1",
+        "title": "Initialize Project Structure and Core Dependencies",
+        "description": "Set up the foundational project structure for Atlas using FastAPI, React with Vite, SQLite, Tailwind CSS, and WebSocket support.",
+        "details": "1. Initialize FastAPI backend with SQLite database configuration (alembic for migrations).\n2. Set up React frontend using Vite with TypeScript.\n3. Configure Tailwind CSS with a dark theme preset.\n4. Install WebSocket client libraries for real-time communication.\n5. Create base directory structure separating core shell, plugin engine, and UI modules.",
+        "testStrategy": "Verify all dependencies install successfully; confirm database connection string is valid; check that Vite dev server starts without errors.",
+        "priority": "high",
+        "dependencies": [],
+        "status": "done",
+        "subtasks": [],
+        "updatedAt": "2026-03-29T21:08:58.562Z"
+      },
+      {
+        "id": "2",
+        "title": "Implement Core Shell Initialization",
+        "description": "Build the core shell module responsible for bootstrapping the application and managing the local environment.",
+        "details": "Create a `CoreShell` class in FastAPI that initializes on startup. It should load configuration from a local JSON file, validate LM Studio availability, and initialize the SQLite database schema for core tables (users, logs, plugins). Ensure no global state is created outside this scope.",
+        "testStrategy": "Mock LM Studio connection; verify CoreShell starts without crashing; confirm database tables are created correctly via SQL dump.",
+        "priority": "high",
+        "dependencies": [
+          "1"
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": "3",
+        "title": "Design Plugin Engine Architecture",
+        "description": "Define the isolated plugin engine that allows loading and executing plugins without affecting the core shell.",
+        "details": "Create a `PluginEngine` class with an isolated execution context. Implement a sandbox mechanism (using subprocess or restricted Python environment) to ensure plugin crashes do not propagate to the core shell. Define the plugin interface protocol (input/output schemas).",
+        "testStrategy": "Simulate a crashing plugin; verify core shell remains responsive and accessible; confirm no memory leaks in isolated contexts.",
+        "priority": "high",
+        "dependencies": [
+          "2"
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": "4",
+        "title": "Implement LM Studio AI Client Adapter",
+        "description": "Build the client adapter to communicate with LM Studio locally, supporting swappable configurations.",
+        "details": "Create an `AIClient` class that handles HTTP/gRPC communication with LM Studio. Implement configuration loading from a local file to switch between different LM Studio instances or models. Handle streaming responses for chat and data generation.",
+        "testStrategy": "Test with a mock LM Studio server; verify model switching via config changes; ensure streaming output is handled correctly.",
+        "priority": "medium",
+        "dependencies": [
+          "3"
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": "5",
+        "title": "Build Real-Time Data Layer",
+        "description": "Implement the WebSocket layer to push real-time data from plugins and AI to the dashboard.",
+        "details": "Create a `WebSocketManager` in FastAPI. Define message schemas for plugin events, AI responses, and system status updates. Implement heartbeat mechanisms to keep connections alive. Ensure data is serialized efficiently.",
+        "testStrategy": "Connect multiple clients via WebSocket; verify real-time data propagation; test disconnection handling.",
+        "priority": "medium",
+        "dependencies": [
+          "4"
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": "6",
+        "title": "Develop Dashboard UI Engine",
+        "description": "Create the React-based dashboard engine that renders charts, dials, and graphs dynamically.",
+        "details": "Build a `DashboardEngine` component using React. Integrate charting libraries (e.g., Recharts or Chart.js) for visualizing real-time data. Implement dynamic dial controls and graph rendering based on plugin inputs. Ensure dark theme compliance.",
+        "testStrategy": "Render static charts; verify dynamic updates via WebSocket; check responsiveness of dials.",
+        "priority": "medium",
+        "dependencies": [
+          "5"
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": "7",
+        "title": "Implement Plugin Lifecycle Management",
+        "description": "Develop the logic to load, monitor, and unload plugins safely within the isolated engine.",
+        "details": "Create a `PluginManager` class. Implement functions for `load`, `unload`, `update`, and `healthCheck`. Ensure graceful degradation if a plugin fails to load or crashes during execution.",
+        "testStrategy": "Load/unload plugins via API; verify no core shell errors occur after plugin failure; check health status updates.",
+        "priority": "medium",
+        "dependencies": [
+          "3"
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": "8",
+        "title": "Create Local Data Storage Service",
+        "description": "Implement SQLite service for persisting project data, logs, and configuration locally.",
+        "details": "Build a `DataStore` class using SQLAlchemy with SQLite. Create models for `Project`, `LogEntry`, `PluginConfig`, and `AIHistory`. Implement CRUD operations and ensure data is stored only locally.",
+        "testStrategy": "Insert test records; verify retrieval via SQL queries; confirm data persists after restart.",
+        "priority": "low",
+        "dependencies": [
+          "2"
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": "9",
+        "title": "Build AI Chat Interface",
+        "description": "Develop the user-facing chat interface that interacts with the LM Studio client and displays responses.",
+        "details": "Create a `ChatInterface` component in React. Connect to the AIClient for sending prompts and receiving streaming responses. Implement message history storage in SQLite. Ensure input validation and rate limiting.",
+        "testStrategy": "Send chat messages; verify streaming response appearance; check message history persistence.",
+        "priority": "high",
+        "dependencies": [
+          "6"
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": "10",
+        "title": "End-to-End Integration Testing",
+        "description": "Perform comprehensive testing to ensure all modules work together as defined in the Definition of Done.",
+        "details": "Run a full integration test suite. Verify: Core shell starts, one plugin loads and displays a live chart, AI chat responds via LM Studio, and WebSocket pushes real-time data to the dashboard. Ensure no cloud dependencies are triggered.",
+        "testStrategy": "Execute automated test scripts that simulate the entire workflow; verify all Definition of Done criteria are met.",
+        "priority": "high",
+        "dependencies": [
+          "9"
+        ],
+        "status": "pending",
+        "subtasks": []
+      }
+    ],
+    "metadata": {
+      "version": "1.0.0",
+      "lastModified": "2026-03-29T21:08:58.562Z",
+      "taskCount": 10,
+      "completedCount": 1,
+      "tags": [
+        "master"
+      ]
+    }
+  }
+}
