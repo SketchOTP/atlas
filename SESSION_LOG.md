@@ -5,6 +5,18 @@
 
 ## Sessions
 
+### Session S-010 — 2026-03-29
+**Directive:** D009 — Build AI Chat Interface
+**Taskmaster Task ID:** 9
+**Branch:** D009-build-ai-chat-interface
+**Files modified:** `backend/app/main.py`, `backend/app/ai/schemas.py`, `backend/app/api/routes/ai.py`, `backend/app/datastore/store.py`, `frontend/src/App.tsx`, `DIRECTIVES.md`, `README.md`, `SESSION_LOG.md`, `.taskmaster/tasks/tasks.json`
+**Files created:** `backend/app/api/deps.py`, `backend/app/api/routes/ai_history.py`, `frontend/src/features/chat/ChatInterface.tsx`
+**Outcome:** COMPLETE
+**Blockers logged to memory:** no
+**PR opened:** no (no `git remote`)
+**Commit hash:** `4e1820b` (last feature commit; governance commit follows on branch)
+**Notes:** Requires **`d008`** applied for `ai_history`. Chat UI uses streaming only for sends. Next: D010 E2E tests.
+
 ### Session S-009 — 2026-03-29
 **Directive:** D008 — Create Local Data Storage Service
 **Taskmaster Task ID:** 8

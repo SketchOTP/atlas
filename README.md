@@ -29,7 +29,7 @@ Core SQLite tables: `log_entries`, `plugins`, `shell_kv` (local key-value — no
 
 ### Local data (`DataStore`)
 
-- **`app.datastore.DataStore`** — pass a SQLAlchemy `Session` (same engine as the API). Methods cover **projects** (list/get/create, plus `get_default_project`), **logs** (`append_log`, `list_logs` with optional `project_id`), **plugin configs** per project+`plugin_id` (`get_plugin_config_dict`, `set_plugin_config`), and **AI history** (`append_ai_message`, `list_ai_history`). Intended for chat persistence and dashboard-scoped data; all SQLite-local.
+- **`app.datastore.DataStore`** — pass a SQLAlchemy `Session` (same engine as the API). Methods cover **projects** (list/get/create, plus `get_default_project`), **logs** (`append_log`, `list_logs` with optional `project_id`), **plugin configs** per project+`plugin_id` (`get_plugin_config_dict`, `set_plugin_config`), and **AI history** (`append_ai_message`, `list_ai_history`, `append_ai_messages_batch`). Chat persistence is also exposed over HTTP as **`GET` / `POST /api/ai/history`** (see LM Studio section). All SQLite-local.
 
 ### Plugins (subprocess sandbox)
 
@@ -45,8 +45,10 @@ Core SQLite tables: `log_entries`, `plugins`, `shell_kv` (local key-value — no
 ### LM Studio chat (AI adapter)
 
 - Configure `lm_studio` in `data/atlas.config.json` (`api_key`, `chat_model`, `request_timeout_seconds` — see `backend/config/atlas.config.example.json`).
-- **`POST /api/ai/chat`** — JSON `{"messages":[{"role":"user","content":"Hello"}],"stream":false}` → `{"content":"...","model":"..."}`.
+- **`POST /api/ai/chat`** — JSON `{"messages":[{"role":"user","content":"Hello"}],"stream":false}` → `{"content":"...","model":"..."}`. Per-client-IP cooldown (~2s) on this route to blunt accidental spam.
 - Same endpoint with **`"stream": true`** returns **`text/event-stream`** SSE lines `data: {"content":"..."}` then `data: [DONE]`.
+- **`GET /api/ai/history`** — query `limit` (1–500), optional `project_id`; returns messages **oldest-first** for UI replay (backed by `ai_history`).
+- **`POST /api/ai/history`** — JSON `{"messages":[{"role":"user"|"assistant"|"system","content":"..."}],"project_id":null}` batch-append (used by the Vite **ChatInterface** after each streamed turn).
 - **`GET /api/core/status`** includes `chat_model` after startup.
 
 ### WebSocket (real-time)
@@ -84,6 +86,7 @@ The API allows CORS from the Vite dev origin above.
 | `backend/app/plugins/` | Plugin engine (`PluginEngine`, `PluginManager`, worker IPC) |
 | `backend/plugins/` | On-disk plugin folders + `example_echo` |
 | `backend/app/api/` | HTTP routers |
+| `frontend/src/features/chat/` | **`ChatInterface`** (SSE chat + SQLite history) |
 | `frontend/src/features/dashboard/` | Dashboard UI (`DashboardEngine`, Recharts, WebSocket hook) |
 | `frontend/src/lib/atlasEnv.ts` | `VITE_API_ORIGIN`, `getWsUrl()` for the stream |
 | `frontend/src/lib/realtime.ts` | Thin `openDashboardSocket(url)` helper |

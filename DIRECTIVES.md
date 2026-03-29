@@ -44,14 +44,19 @@
 
 ### D008 — Create Local Data Storage Service
 - **Taskmaster:** task `8` — `done`
-- **Shipped:** Alembic **`d008`**: **`projects`** (seed `default`), **`plugin_configs`** (per-project plugin JSON, distinct from `PluginRecord`), **`ai_history`**, optional **`log_entries.project_id`** FK; ORM **`Project`**, **`PluginConfig`**, **`AIHistory`**; **`LogEntry.project_id`**; **`DataStore`** (`app/datastore/store.py`) — projects, logs, plugin configs, AI history CRUD via injected `Session`. No new HTTP routes (consumers e.g. D009).
+- **Shipped:** Alembic **`d008`**: **`projects`** (seed `default`), **`plugin_configs`** (per-project plugin JSON, distinct from `PluginRecord`), **`ai_history`**, optional **`log_entries.project_id`** FK; ORM **`Project`**, **`PluginConfig`**, **`AIHistory`**; **`LogEntry.project_id`**; **`DataStore`** (`app/datastore/store.py`) — projects, logs, plugin configs, AI history CRUD via injected `Session`. HTTP history routes added in **D009**.
 - **Closed:** 2026-03-29 (`e655eb8`)
+
+### D009 — Build AI Chat Interface
+- **Taskmaster:** task `9` — `done`
+- **Shipped:** **`ChatInterface`** (`frontend/src/features/chat/ChatInterface.tsx`) — SSE streaming **`POST /api/ai/chat`**, loads/saves turns via **`GET /api/ai/history`** + **`POST /api/ai/history`** (`DataStore.append_ai_messages_batch`); client validation (32k chars/user message); **`check_ai_chat_rate_limit`** (2s / IP on **`app.state`**, chat only). **`App.tsx`** two-column layout with dashboard. Schemas: **`AiHistoryAppendRequest`**, **`AiHistoryItemResponse`**.
+- **Closed:** 2026-03-29 (`4e1820b`)
 
 ---
 
 ## 🔄 In Progress
 
-*(none — pick up D009 when ready)*
+*(none — pick up D010 when ready)*
 
 ---
 
@@ -59,7 +64,6 @@
 
 | Directive | Taskmaster | Title |
 |-----------|------------|--------|
-| D009 | 9 | Build AI Chat Interface |
 | D010 | 10 | End-to-End Integration Testing |
 
 ---
