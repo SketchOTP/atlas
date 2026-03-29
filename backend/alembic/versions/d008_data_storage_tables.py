@@ -80,18 +80,15 @@ def upgrade() -> None:
         ),
         sa.PrimaryKeyConstraint("id"),
     )
-    op.add_column(
-        "log_entries",
-        sa.Column("project_id", sa.Integer(), nullable=True),
-    )
-    op.create_foreign_key(
-        "fk_log_entries_project_id",
-        "log_entries",
-        "projects",
-        ["project_id"],
-        ["id"],
-        ondelete="SET NULL",
-    )
+    with op.batch_alter_table("log_entries") as batch:
+        batch.add_column(sa.Column("project_id", sa.Integer(), nullable=True))
+        batch.create_foreign_key(
+            "fk_log_entries_project_id",
+            "projects",
+            ["project_id"],
+            ["id"],
+            ondelete="SET NULL",
+        )
     op.execute(
         sa.text("INSERT INTO projects (slug, name) VALUES ('default', 'Default')"),
     )
@@ -99,8 +96,9 @@ def upgrade() -> None:
 
 def downgrade() -> None:
     """Remove data storage additions."""
-    op.drop_constraint("fk_log_entries_project_id", "log_entries", type_="foreignkey")
-    op.drop_column("log_entries", "project_id")
+    with op.batch_alter_table("log_entries") as batch:
+        batch.drop_constraint("fk_log_entries_project_id", type_="foreignkey")
+        batch.drop_column("project_id")
     op.drop_table("ai_history")
     op.drop_table("plugin_configs")
     op.drop_table("projects")

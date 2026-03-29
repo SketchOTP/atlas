@@ -154,7 +154,10 @@ class DataStore:
         stmt = select(AIHistory)
         if project_id is not None:
             stmt = stmt.where(AIHistory.project_id == project_id)
-        stmt = stmt.order_by(AIHistory.created_at.desc()).limit(limit).offset(offset)
+        stmt = stmt.order_by(
+            AIHistory.created_at.desc(),
+            AIHistory.id.desc(),
+        ).limit(limit).offset(offset)
         return list(self._session.scalars(stmt).all())
 
     def append_ai_messages_batch(
