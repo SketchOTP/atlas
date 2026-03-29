@@ -11,6 +11,7 @@ from sqlalchemy import engine_from_config, pool
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from app.db.base import Base  # noqa: E402
+import app.database  # noqa: E402, F401 — architect plugin ORM tables
 import app.models  # noqa: E402, F401 — register models on Base.metadata
 
 config = context.config
