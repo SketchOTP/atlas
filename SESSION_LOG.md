@@ -14,7 +14,7 @@
 **Outcome:** COMPLETE
 **Blockers logged to memory:** no
 **PR opened:** no (no `git remote`)
-**Commit hash:** (see `git log -1 --oneline` on `D003-plugin-engine-architecture`)
+**Commit hash:** `bb372a8`
 **Notes:** Plugin runs in subprocess via `python -m app.plugins.worker_main`; manifest `plugin_id` must match folder name. Next: D004 LM Studio AI client adapter.
 
 ### Session S-003 — 2026-03-29
