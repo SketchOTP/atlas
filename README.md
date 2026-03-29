@@ -27,6 +27,13 @@ On first startup the API creates `backend/data/atlas.config.json` (see `backend/
 
 Core SQLite tables: `log_entries`, `plugins`, `shell_kv` (local key-value — not multi-user auth).
 
+### Plugins (subprocess sandbox)
+
+- Root directory: `backend/plugins/` by default, or override with `ATLAS_PLUGINS_ROOT` (relative to `backend/`).
+- **`GET /api/plugins/`** — list manifests from disk.
+- **`POST /api/plugins/{plugin_id}/run`** — JSON body `{ "input": { ... } }`; runs `python -m app.plugins.worker_main` so plugin code cannot crash the API process. Timeout: `ATLAS_PLUGIN_RUN_TIMEOUT_SECONDS` (default 30).
+- Bundled sample: `backend/plugins/example_echo/`. See `backend/plugins/README.md`.
+
 ## Frontend (Vite + React + TypeScript)
 
 ```bash
@@ -44,7 +51,8 @@ The API allows CORS from the Vite dev origin above.
 | Path | Role |
 |------|------|
 | `backend/app/core/` | Core shell (later directives) |
-| `backend/app/plugins/` | Plugin engine hooks |
+| `backend/app/plugins/` | Plugin engine (`PluginEngine`, worker IPC) |
+| `backend/plugins/` | On-disk plugin folders + `example_echo` |
 | `backend/app/api/` | HTTP routers |
 | `frontend/src/features/dashboard/` | Dashboard UI modules |
 | `frontend/src/lib/realtime.ts` | WebSocket helper stub |

@@ -16,6 +16,8 @@ class Settings(BaseSettings):
 
     database_url: str = "sqlite:///./data/atlas.db"
     atlas_config_path: str = "data/atlas.config.json"
+    atlas_plugins_root: str = "plugins"
+    plugin_run_timeout_seconds: float = 30.0
 
 
 @lru_cache

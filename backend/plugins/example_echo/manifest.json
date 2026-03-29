@@ -1,0 +1,7 @@
+{
+  "plugin_id": "example_echo",
+  "name": "Example Echo",
+  "version": "0.1.0",
+  "entry_file": "run.py",
+  "entry_callable": "run"
+}

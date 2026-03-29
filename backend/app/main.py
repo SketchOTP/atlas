@@ -6,9 +6,11 @@ from pathlib import Path
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.routes import core_status, health
+from app.api.routes import core_status, health, plugins
 from app.config import get_settings
 from app.core.shell import CoreShell
+from app.paths import backend_dir
+from app.plugins.engine import PluginEngine
 
 
 @asynccontextmanager
@@ -22,6 +24,12 @@ async def lifespan(app: FastAPI):
     shell.apply_migrations()
     app.state.core_shell = shell
     app.state.lm_studio_reachable = await shell.probe_lm_studio()
+    plugins_root = backend_dir() / settings.atlas_plugins_root
+    plugins_root.mkdir(parents=True, exist_ok=True)
+    app.state.plugin_engine = PluginEngine(
+        plugins_root,
+        run_timeout_seconds=settings.plugin_run_timeout_seconds,
+    )
     yield
 
 
@@ -40,6 +48,7 @@ def create_app() -> FastAPI:
     )
     app.include_router(health.router, prefix="/api", tags=["health"])
     app.include_router(core_status.router, prefix="/api/core", tags=["core"])
+    app.include_router(plugins.router, prefix="/api/plugins", tags=["plugins"])
     return app
 
 

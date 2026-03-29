@@ -12,6 +12,7 @@ from alembic import command
 from alembic.config import Config
 
 from app.config import Settings
+from app.paths import backend_dir
 
 logger = logging.getLogger(__name__)
 
@@ -22,11 +23,6 @@ _DEFAULT_ATLAS_FILE_CONFIG: dict[str, Any] = {
         "health_timeout_seconds": 2.0,
     }
 }
-
-
-def _backend_root() -> Path:
-    """Resolve the backend package root (directory containing alembic.ini)."""
-    return Path(__file__).resolve().parents[2]
 
 
 class CoreShell:
@@ -55,10 +51,10 @@ class CoreShell:
 
     def apply_migrations(self) -> None:
         """Run Alembic upgrade to head using alembic.ini next to the app package."""
-        backend_dir = _backend_root()
-        ini = backend_dir / "alembic.ini"
+        root = backend_dir()
+        ini = root / "alembic.ini"
         cfg = Config(str(ini))
-        cfg.set_main_option("script_location", str(backend_dir / "alembic"))
+        cfg.set_main_option("script_location", str(root / "alembic"))
         command.upgrade(cfg, "head")
 
     async def probe_lm_studio(self) -> bool:

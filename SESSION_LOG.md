@@ -5,6 +5,18 @@
 
 ## Sessions
 
+### Session S-004 — 2026-03-29
+**Directive:** D003 — Design Plugin Engine Architecture
+**Taskmaster Task ID:** 3
+**Branch:** D003-plugin-engine-architecture
+**Files modified:** `README.md`, `.env.example`, `DIRECTIVES.md`, `SESSION_LOG.md`, `backend/app/main.py`, `backend/app/config.py`, `backend/app/core/shell.py`, `backend/app/plugins/__init__.py`, `.taskmaster/tasks/tasks.json`
+**Files created:** `backend/app/paths.py`, `backend/app/plugins/protocol.py`, `backend/app/plugins/manifest.py`, `backend/app/plugins/engine.py`, `backend/app/plugins/worker_main.py`, `backend/app/api/routes/plugins.py`, `backend/plugins/**`
+**Outcome:** COMPLETE
+**Blockers logged to memory:** no
+**PR opened:** no (no `git remote`)
+**Commit hash:** (see `git log -1 --oneline` on `D003-plugin-engine-architecture`)
+**Notes:** Plugin runs in subprocess via `python -m app.plugins.worker_main`; manifest `plugin_id` must match folder name. Next: D004 LM Studio AI client adapter.
+
 ### Session S-003 — 2026-03-29
 **Directive:** D002 — Implement Core Shell Initialization
 **Taskmaster Task ID:** 2
