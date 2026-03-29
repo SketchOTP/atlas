@@ -14,7 +14,7 @@
 **Outcome:** COMPLETE
 **Blockers logged to memory:** no
 **PR opened:** no (no `git remote`)
-**Commit hash:** (see `git log -1 --oneline` on `D004-lm-studio-ai-client`)
+**Commit hash:** `aa435ee`
 **Notes:** Chat uses LM Studio OpenAI-compatible `/v1/chat/completions`; stream returns SSE. Next: D005 WebSocket layer.
 
 ### Session S-004 — 2026-03-29
