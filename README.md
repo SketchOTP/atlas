@@ -41,6 +41,13 @@ Core SQLite tables: `log_entries`, `plugins`, `shell_kv` (local key-value — no
 - Same endpoint with **`"stream": true`** returns **`text/event-stream`** SSE lines `data: {"content":"..."}` then `data: [DONE]`.
 - **`GET /api/core/status`** includes `chat_model` after startup.
 
+### WebSocket (real-time)
+
+- **`WS /api/ws/stream`** — after connect, server sends **`system.status`** (`lm_studio_reachable`, `chat_model`), then periodic **`system.ping`** (interval `ATLAS_WS_HEARTBEAT_INTERVAL_SECONDS`, default 30s).
+- Outbound kinds: `system.ping`, `system.status`, `plugin.event`, `ai.delta` (use `WebSocketManager.emit_*` from the app process).
+- Client → server: JSON `{"kind":"client.pong","ts":...}` (optional).
+- From the Vite app: `new WebSocket(\`ws://${host}:8000/api/ws/stream\`)` (adjust host/port).
+
 ## Frontend (Vite + React + TypeScript)
 
 ```bash
@@ -59,6 +66,7 @@ The API allows CORS from the Vite dev origin above.
 |------|------|
 | `backend/app/core/` | Core shell (later directives) |
 | `backend/app/ai/` | LM Studio `AIClient` (chat + stream) |
+| `backend/app/realtime/` | `WebSocketManager` + push message schemas |
 | `backend/app/plugins/` | Plugin engine (`PluginEngine`, worker IPC) |
 | `backend/plugins/` | On-disk plugin folders + `example_echo` |
 | `backend/app/api/` | HTTP routers |

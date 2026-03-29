@@ -5,6 +5,18 @@
 
 ## Sessions
 
+### Session S-006 — 2026-03-29
+**Directive:** D005 — Build Real-Time Data Layer
+**Taskmaster Task ID:** 5
+**Branch:** D005-realtime-data-layer
+**Files modified:** `README.md`, `.env.example`, `DIRECTIVES.md`, `SESSION_LOG.md`, `backend/app/main.py`, `backend/app/config.py`, `.taskmaster/tasks/tasks.json`
+**Files created:** `backend/app/realtime/**`, `backend/app/api/routes/realtime_ws.py`
+**Outcome:** COMPLETE
+**Blockers logged to memory:** no
+**PR opened:** no (no `git remote`)
+**Commit hash:** (see `git log -1 --oneline` on `D005-realtime-data-layer`)
+**Notes:** WebSocket uses `websocket.app.state` (no `Request` param). TestClient requires `with TestClient(app)` for lifespan. Next: D006 dashboard UI.
+
 ### Session S-005 — 2026-03-29
 **Directive:** D004 — Implement LM Studio AI Client Adapter
 **Taskmaster Task ID:** 4

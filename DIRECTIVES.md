@@ -27,11 +27,16 @@
 - **Shipped:** `AIClient` (OpenAI-compatible HTTP to LM Studio: non-stream + SSE stream); `POST /api/ai/chat`; config merge from `lm_studio` (`api_key`, `chat_model`, `request_timeout_seconds`); `GET /api/core/status` includes `chat_model`. gRPC not used (LM Studio local API is HTTP).
 - **Closed:** 2026-03-29
 
+### D005 — Build Real-Time Data Layer
+- **Taskmaster:** task `5` — `done`
+- **Shipped:** `WebSocketManager` (`broadcast_model`, `emit_plugin_event`, `emit_ai_delta`, heartbeat loop); Pydantic WS payloads (`system.ping`, `system.status`, `plugin.event`, `ai.delta`, `client.pong`); **`WS /api/ws/stream`**; `app.state.ws_manager`; setting `ATLAS_WS_HEARTBEAT_INTERVAL_SECONDS`.
+- **Closed:** 2026-03-29
+
 ---
 
 ## 🔄 In Progress
 
-*(none — pick up D005 when ready)*
+*(none — pick up D006 when ready)*
 
 ---
 
@@ -39,7 +44,6 @@
 
 | Directive | Taskmaster | Title |
 |-----------|------------|--------|
-| D005 | 5 | Build Real-Time Data Layer |
 | D006 | 6 | Develop Dashboard UI Engine |
 | D007 | 7 | Implement Plugin Lifecycle Management |
 | D008 | 8 | Create Local Data Storage Service |

@@ -18,6 +18,7 @@ class Settings(BaseSettings):
     atlas_config_path: str = "data/atlas.config.json"
     atlas_plugins_root: str = "plugins"
     plugin_run_timeout_seconds: float = 30.0
+    ws_heartbeat_interval_seconds: float = 30.0
 
 
 @lru_cache
