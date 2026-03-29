@@ -6,7 +6,8 @@ from pathlib import Path
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.routes import core_status, health, plugins
+from app.ai.client import AIClient
+from app.api.routes import ai, core_status, health, plugins
 from app.config import get_settings
 from app.core.shell import CoreShell
 from app.paths import backend_dir
@@ -30,6 +31,7 @@ async def lifespan(app: FastAPI):
         plugins_root,
         run_timeout_seconds=settings.plugin_run_timeout_seconds,
     )
+    app.state.ai_client = AIClient.from_merged_lm_config(shell.file_config.get("lm_studio"))
     yield
 
 
@@ -49,6 +51,7 @@ def create_app() -> FastAPI:
     app.include_router(health.router, prefix="/api", tags=["health"])
     app.include_router(core_status.router, prefix="/api/core", tags=["core"])
     app.include_router(plugins.router, prefix="/api/plugins", tags=["plugins"])
+    app.include_router(ai.router, prefix="/api/ai", tags=["ai"])
     return app
 
 

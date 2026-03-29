@@ -22,11 +22,16 @@
 - **Shipped:** `PluginEngine` + Pydantic protocol (`PluginManifest`, `PluginRunRequest`, `PluginRunResult`, `WorkerResponse`); subprocess worker `app.plugins.worker_main`; `GET /api/plugins/`, `POST /api/plugins/{id}/run`; bundled `backend/plugins/example_echo`; settings `ATLAS_PLUGINS_ROOT`, `ATLAS_PLUGIN_RUN_TIMEOUT_SECONDS`; `app/paths.backend_dir()`.
 - **Closed:** 2026-03-29
 
+### D004 — Implement LM Studio AI Client Adapter
+- **Taskmaster:** task `4` — `done`
+- **Shipped:** `AIClient` (OpenAI-compatible HTTP to LM Studio: non-stream + SSE stream); `POST /api/ai/chat`; config merge from `lm_studio` (`api_key`, `chat_model`, `request_timeout_seconds`); `GET /api/core/status` includes `chat_model`. gRPC not used (LM Studio local API is HTTP).
+- **Closed:** 2026-03-29
+
 ---
 
 ## 🔄 In Progress
 
-*(none — pick up D004 when ready)*
+*(none — pick up D005 when ready)*
 
 ---
 
@@ -34,7 +39,6 @@
 
 | Directive | Taskmaster | Title |
 |-----------|------------|--------|
-| D004 | 4 | Implement LM Studio AI Client Adapter |
 | D005 | 5 | Build Real-Time Data Layer |
 | D006 | 6 | Develop Dashboard UI Engine |
 | D007 | 7 | Implement Plugin Lifecycle Management |

@@ -5,6 +5,18 @@
 
 ## Sessions
 
+### Session S-005 — 2026-03-29
+**Directive:** D004 — Implement LM Studio AI Client Adapter
+**Taskmaster Task ID:** 4
+**Branch:** D004-lm-studio-ai-client
+**Files modified:** `README.md`, `DIRECTIVES.md`, `SESSION_LOG.md`, `backend/app/main.py`, `backend/app/core/shell.py`, `backend/app/api/routes/core_status.py`, `backend/config/atlas.config.example.json`, `.taskmaster/tasks/tasks.json`
+**Files created:** `backend/app/ai/**`, `backend/app/api/routes/ai.py`
+**Outcome:** COMPLETE
+**Blockers logged to memory:** no
+**PR opened:** no (no `git remote`)
+**Commit hash:** (see `git log -1 --oneline` on `D004-lm-studio-ai-client`)
+**Notes:** Chat uses LM Studio OpenAI-compatible `/v1/chat/completions`; stream returns SSE. Next: D005 WebSocket layer.
+
 ### Session S-004 — 2026-03-29
 **Directive:** D003 — Design Plugin Engine Architecture
 **Taskmaster Task ID:** 3

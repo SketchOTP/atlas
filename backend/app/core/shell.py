@@ -21,6 +21,9 @@ _DEFAULT_ATLAS_FILE_CONFIG: dict[str, Any] = {
     "lm_studio": {
         "base_url": "http://127.0.0.1:1234/v1",
         "health_timeout_seconds": 2.0,
+        "api_key": "lm-studio",
+        "chat_model": "qwen3.5-4b",
+        "request_timeout_seconds": 120.0,
     }
 }
 

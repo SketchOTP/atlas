@@ -34,6 +34,13 @@ Core SQLite tables: `log_entries`, `plugins`, `shell_kv` (local key-value — no
 - **`POST /api/plugins/{plugin_id}/run`** — JSON body `{ "input": { ... } }`; runs `python -m app.plugins.worker_main` so plugin code cannot crash the API process. Timeout: `ATLAS_PLUGIN_RUN_TIMEOUT_SECONDS` (default 30).
 - Bundled sample: `backend/plugins/example_echo/`. See `backend/plugins/README.md`.
 
+### LM Studio chat (AI adapter)
+
+- Configure `lm_studio` in `data/atlas.config.json` (`api_key`, `chat_model`, `request_timeout_seconds` — see `backend/config/atlas.config.example.json`).
+- **`POST /api/ai/chat`** — JSON `{"messages":[{"role":"user","content":"Hello"}],"stream":false}` → `{"content":"...","model":"..."}`.
+- Same endpoint with **`"stream": true`** returns **`text/event-stream`** SSE lines `data: {"content":"..."}` then `data: [DONE]`.
+- **`GET /api/core/status`** includes `chat_model` after startup.
+
 ## Frontend (Vite + React + TypeScript)
 
 ```bash
@@ -51,6 +58,7 @@ The API allows CORS from the Vite dev origin above.
 | Path | Role |
 |------|------|
 | `backend/app/core/` | Core shell (later directives) |
+| `backend/app/ai/` | LM Studio `AIClient` (chat + stream) |
 | `backend/app/plugins/` | Plugin engine (`PluginEngine`, worker IPC) |
 | `backend/plugins/` | On-disk plugin folders + `example_echo` |
 | `backend/app/api/` | HTTP routers |
