@@ -1,0 +1,45 @@
+---
+description: Global governance rules — loaded in every session
+alwaysApply: true
+---
+
+# PROJECT: Atlas
+# PURPOSE: Local plugin-based web dashboard for monitoring and controlling projects, devices, and AI workflows — powered by LM Studio with real-time charts, dials, and graphs.
+
+## Sacred Constraints (NEVER violate these)
+- no cloud dependencies
+- all data local
+- plugins fully isolated
+- no global state
+- SQLite only
+- dark theme only
+- AI client swappable via config
+- plugin crash never breaks core shell
+
+## Tech Stack
+FastAPI, React, Vite, SQLite, Tailwind CSS, WebSockets, LM Studio
+
+## Out of Scope
+multi-user auth, cloud sync, mobile app, voice control, plugin marketplace, remote access, video streaming
+
+## Code Behavior Rules
+- One task per session. Scope is fixed at confirmation. It does not expand.
+- Serena find_symbol fires before touching any code file. read_file on files
+  over 100 lines is forbidden. This is not conditional.
+- context7 fires before writing any library call. Training data is stale.
+  This is not conditional. It fires every time.
+- sequential-thinking fires before every implementation plan. Every directive.
+  No threshold. No exceptions.
+- memory is queried at session start and written on every discovery.
+  Discoveries are not saved "later." They are saved immediately.
+- Taskmaster is called first. Before files. Before planning. Before anything.
+- GitHub branch is created automatically when scope is confirmed.
+  GitHub PR is opened automatically at session close.
+- Never create files outside the established directory structure without asking.
+- Never install a new dependency without stating why and waiting for approval.
+- Every function gets a one-line contract comment above it.
+- If uncertain: STOP and ask. Do not guess. Do not proceed on assumptions.
+
+## Commit Convention
+Format: "D[NUMBER]: [description] | [status]"
+Example: "D003: sensor pipeline bring-up | verified clean"
