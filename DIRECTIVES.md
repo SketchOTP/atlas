@@ -42,11 +42,16 @@
 - **Shipped:** Alembic **`d007`** (`plugins.last_health_at`, `last_error`, `updated_at`); `PluginRecord` ORM; `app/db/session.py` (`get_db`, `get_engine`); **`PluginManager`** (`load`, `unload`, `update`, `health_check`); **`GET /api/plugins/`** merges disk manifests with registry; **`POST /api/plugins/{id}/load|unload|update`**, **`GET /api/plugins/{id}/health`**; **`POST .../run`** returns **403** when registry row has `enabled=false`. Backend-only (no frontend / no WebSocket lifecycle events).
 - **Closed:** 2026-03-29 (`694cbc1`)
 
+### D008 — Create Local Data Storage Service
+- **Taskmaster:** task `8` — `done`
+- **Shipped:** Alembic **`d008`**: **`projects`** (seed `default`), **`plugin_configs`** (per-project plugin JSON, distinct from `PluginRecord`), **`ai_history`**, optional **`log_entries.project_id`** FK; ORM **`Project`**, **`PluginConfig`**, **`AIHistory`**; **`LogEntry.project_id`**; **`DataStore`** (`app/datastore/store.py`) — projects, logs, plugin configs, AI history CRUD via injected `Session`. No new HTTP routes (consumers e.g. D009).
+- **Closed:** 2026-03-29 (`e655eb8`)
+
 ---
 
 ## 🔄 In Progress
 
-*(none — pick up D008 when ready)*
+*(none — pick up D009 when ready)*
 
 ---
 
@@ -54,7 +59,6 @@
 
 | Directive | Taskmaster | Title |
 |-----------|------------|--------|
-| D008 | 8 | Create Local Data Storage Service |
 | D009 | 9 | Build AI Chat Interface |
 | D010 | 10 | End-to-End Integration Testing |
 

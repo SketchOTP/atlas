@@ -5,6 +5,18 @@
 
 ## Sessions
 
+### Session S-009 — 2026-03-29
+**Directive:** D008 — Create Local Data Storage Service
+**Taskmaster Task ID:** 8
+**Branch:** D008-create-local-data-storage-service
+**Files modified:** `backend/app/models/__init__.py`, `backend/app/models/log_entry.py`, `DIRECTIVES.md`, `README.md`, `SESSION_LOG.md`, `.taskmaster/tasks/tasks.json`
+**Files created:** `backend/alembic/versions/d008_data_storage_tables.py`, `backend/app/models/project.py`, `backend/app/models/plugin_config.py`, `backend/app/models/ai_history.py`, `backend/app/datastore/**`
+**Outcome:** COMPLETE
+**Blockers logged to memory:** no
+**PR opened:** no (no `git remote`)
+**Commit hash:** `e655eb8` (last code commit; docs/Taskmaster sync in follow-up commit on branch)
+**Notes:** Run `alembic upgrade head` from `backend/`. `LogEntry` / `PluginRecord` unchanged in role; `PluginConfig` is per-project settings (not lifecycle). Next: D009 AI chat UI + wire `DataStore` for history.
+
 ### Session S-008 — 2026-03-29
 **Directive:** D007 — Implement Plugin Lifecycle Management
 **Taskmaster Task ID:** 7

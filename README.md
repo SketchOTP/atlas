@@ -25,7 +25,11 @@ Optional: copy `.env.example` to `backend/.env` and set `ATLAS_DATABASE_URL` / `
 
 On first startup the API creates `backend/data/atlas.config.json` (see `backend/config/atlas.config.example.json`). It probes LM Studio at `GET {base_url}/models` and exposes **`GET /api/core/status`** with `lm_studio_reachable`. The process still starts if LM Studio is down.
 
-Core SQLite tables: `log_entries`, `plugins`, `shell_kv` (local key-value — not multi-user auth).
+Core SQLite tables: `log_entries`, `plugins`, `shell_kv` (local key-value — not multi-user auth). After migration **`d008`**: `projects` (includes seeded `default`), `plugin_configs`, `ai_history`, and optional `log_entries.project_id`.
+
+### Local data (`DataStore`)
+
+- **`app.datastore.DataStore`** — pass a SQLAlchemy `Session` (same engine as the API). Methods cover **projects** (list/get/create, plus `get_default_project`), **logs** (`append_log`, `list_logs` with optional `project_id`), **plugin configs** per project+`plugin_id` (`get_plugin_config_dict`, `set_plugin_config`), and **AI history** (`append_ai_message`, `list_ai_history`). Intended for chat persistence and dashboard-scoped data; all SQLite-local.
 
 ### Plugins (subprocess sandbox)
 
@@ -76,6 +80,7 @@ The API allows CORS from the Vite dev origin above.
 | `backend/app/core/` | Core shell (later directives) |
 | `backend/app/ai/` | LM Studio `AIClient` (chat + stream) |
 | `backend/app/realtime/` | `WebSocketManager` + push message schemas |
+| `backend/app/datastore/` | `DataStore` local CRUD (projects, logs, plugin configs, AI history) |
 | `backend/app/plugins/` | Plugin engine (`PluginEngine`, `PluginManager`, worker IPC) |
 | `backend/plugins/` | On-disk plugin folders + `example_echo` |
 | `backend/app/api/` | HTTP routers |
