@@ -5,6 +5,18 @@
 
 ## Sessions
 
+### Session S-012 — 2026-03-29
+**Directive:** D011 — Build The Architect plugin — AI project orchestration coordinator
+**Taskmaster Task ID:** 11
+**Branch:** D011-architect-plugin
+**Files modified:** `backend/app/ai/client.py`, `backend/app/main.py`, `backend/tests/test_atlas_integration.py`, `frontend/src/App.tsx`, `frontend/tsconfig.app.json`, `DIRECTIVES.md`, `SESSION_LOG.md`, `.taskmaster/tasks/tasks.json` (via Taskmaster)
+**Files created:** `backend/app/plugins/architect/__init__.py`, `frontend/src/plugins/Architect/index.jsx`, `ProjectList.jsx`, `ProjectView.jsx`, `NewProjectModal.jsx`, `useArchitect.js` (database/migration files from earlier commit on same branch: `04a89e0`)
+**Outcome:** COMPLETE
+**Blockers logged to memory:** no
+**PR opened:** no (no `git remote`)
+**Commit hash:** `84e6f57` (tip after json import fix); feature commits `04a89e0`, `46bb836`, `00acc5f`
+**Notes:** Architect chat uses system + one user message with full history and LM temperature **0.3**. Run `pytest` from `backend/` (10 tests). Next: backlog empty until new directive.
+
 ### Session S-011 — 2026-03-29
 **Directive:** D010 — End-to-End Integration Testing
 **Taskmaster Task ID:** 10

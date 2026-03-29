@@ -138,13 +138,27 @@
         "status": "done",
         "subtasks": [],
         "updatedAt": "2026-03-29T21:49:54.825Z"
+      },
+      {
+        "id": "11",
+        "title": "Build The Architect plugin — AI project orchestration coordinator",
+        "description": "Implement the Architect plugin: FastAPI routes, SQLite tables for projects and messages, and React UI for orchestration — isolated to architect paths only.",
+        "details": "Scope (strict):\n- backend/app/plugins/architect/__init__.py — FastAPI APIRouter with all Architect endpoints.\n- backend/app/database/ — add architect_projects and architect_messages tables (migrations/models as used by this codebase).\n- frontend/src/plugins/Architect/ — index.jsx, ProjectList.jsx, ProjectView.jsx, NewProjectModal.jsx, useArchitect.js.\n\nDo not modify other plugins, core shell, or any files outside these paths.",
+        "testStrategy": "Manual or targeted tests for Architect API and UI only; no regressions to other plugins or shell.",
+        "priority": "high",
+        "dependencies": [
+          "10"
+        ],
+        "status": "done",
+        "subtasks": [],
+        "updatedAt": "2026-03-29T23:32:47.235Z"
       }
     ],
     "metadata": {
       "version": "1.0.0",
-      "lastModified": "2026-03-29T21:49:54.826Z",
-      "taskCount": 10,
-      "completedCount": 10,
+      "lastModified": "2026-03-29T23:32:47.235Z",
+      "taskCount": 11,
+      "completedCount": 11,
       "tags": [
         "master"
       ]
