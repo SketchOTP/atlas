@@ -14,7 +14,7 @@
 **Outcome:** COMPLETE
 **Blockers logged to memory:** no
 **PR opened:** no (no `git remote`)
-**Commit hash:** `1935351` (branch tip); feature chain `04a89e0` → `46bb836` → `00acc5f` → `84e6f57` + governance follow-ups
+**Commit hash:** `84e6f57` (last code/test tip before doc-only sync commits); full history: `git log --oneline D011-architect-plugin`
 **Notes:** Architect chat uses system + one user message with full history and LM temperature **0.3**. Run `pytest` from `backend/` (10 tests). Next: backlog empty until new directive.
 
 ### Session S-011 — 2026-03-29

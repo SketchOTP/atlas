@@ -60,7 +60,7 @@
 ### D011 — Build The Architect plugin — AI project orchestration coordinator
 - **Taskmaster:** task `11` — `done`
 - **Shipped:** Alembic **`d011`** + ORM **`ArchitectProject`** / **`ArchitectMessage`** in **`app/database/`**; **`APIRouter`** at **`/api/architect`** (CRUD projects, list messages, **`POST .../chat`**) — LM call uses fixed **system** message + single **user** message embedding **full conversation history**, **`temperature` 0.3** via **`AIClient.chat_complete`**; **`frontend/src/plugins/Architect/`** (JSX) + **`App.tsx`** third column; wiring: **`alembic/env.py`**, **`app/models/__init__.py`**, **`main.py`**. Integration test **`test_architect_project_crud_and_chat_mocked`**.
-- **Closed:** 2026-03-29 (`1935351`)
+- **Closed:** 2026-03-29 (`84e6f57`)
 
 ---
 
