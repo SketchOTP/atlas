@@ -8,7 +8,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.ai.client import AIClient
-from app.api.routes import ai, core_status, health, plugins, realtime_ws
+from app.api.routes import ai, ai_history, core_status, health, plugins, realtime_ws
 from app.config import get_settings
 from app.core.shell import CoreShell
 from app.paths import backend_dir
@@ -65,6 +65,7 @@ def create_app() -> FastAPI:
     app.include_router(core_status.router, prefix="/api/core", tags=["core"])
     app.include_router(plugins.router, prefix="/api/plugins", tags=["plugins"])
     app.include_router(ai.router, prefix="/api/ai", tags=["ai"])
+    app.include_router(ai_history.router, prefix="/api/ai", tags=["ai"])
     app.include_router(realtime_ws.router, prefix="/api/ws", tags=["realtime"])
     return app
 

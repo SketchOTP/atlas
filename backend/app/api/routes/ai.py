@@ -2,11 +2,12 @@
 
 import json
 
+import httpx
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import JSONResponse, StreamingResponse
-import httpx
 
 from app.ai.schemas import AiChatRequest, AiChatResponse
+from app.api.deps import check_ai_chat_rate_limit
 
 router = APIRouter()
 
@@ -22,6 +23,7 @@ def _ai_client(request: Request):
 @router.post("/chat")
 async def chat(body: AiChatRequest, request: Request):
     """Run chat completion; set `stream: true` for `text/event-stream` SSE."""
+    check_ai_chat_rate_limit(request)
     ai = _ai_client(request)
     payload_messages = [m.model_dump() for m in body.messages]
 

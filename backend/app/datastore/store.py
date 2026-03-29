@@ -156,3 +156,18 @@ class DataStore:
             stmt = stmt.where(AIHistory.project_id == project_id)
         stmt = stmt.order_by(AIHistory.created_at.desc()).limit(limit).offset(offset)
         return list(self._session.scalars(stmt).all())
+
+    def append_ai_messages_batch(
+        self,
+        items: list[tuple[str, str, str | None, int | None]],
+    ) -> list[AIHistory]:
+        """Insert multiple AI history rows in one transaction (role, content, model, project_id)."""
+        out: list[AIHistory] = []
+        for role, content, model, project_id in items:
+            row = AIHistory(role=role, content=content, model=model, project_id=project_id)
+            self._session.add(row)
+            out.append(row)
+        self._session.commit()
+        for row in out:
+            self._session.refresh(row)
+        return out
