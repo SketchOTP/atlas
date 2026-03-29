@@ -21,7 +21,11 @@ uvicorn app.main:app --reload
 - API: [http://127.0.0.1:8000](http://127.0.0.1:8000)
 - Health: [http://127.0.0.1:8000/api/health](http://127.0.0.1:8000/api/health)
 
-Optional: copy `.env.example` to `backend/.env` and set `ATLAS_DATABASE_URL` if you need a non-default SQLite path.
+Optional: copy `.env.example` to `backend/.env` and set `ATLAS_DATABASE_URL` / `ATLAS_CONFIG_PATH` if you need non-default paths.
+
+On first startup the API creates `backend/data/atlas.config.json` (see `backend/config/atlas.config.example.json`). It probes LM Studio at `GET {base_url}/models` and exposes **`GET /api/core/status`** with `lm_studio_reachable`. The process still starts if LM Studio is down.
+
+Core SQLite tables: `log_entries`, `plugins`, `shell_kv` (local key-value — not multi-user auth).
 
 ## Frontend (Vite + React + TypeScript)
 

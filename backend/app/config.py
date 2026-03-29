@@ -15,6 +15,7 @@ class Settings(BaseSettings):
     )
 
     database_url: str = "sqlite:///./data/atlas.db"
+    atlas_config_path: str = "data/atlas.config.json"
 
 
 @lru_cache

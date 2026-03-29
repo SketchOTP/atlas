@@ -6,15 +6,22 @@ from pathlib import Path
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.routes import health
+from app.api.routes import core_status, health
+from app.config import get_settings
+from app.core.shell import CoreShell
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Ensure local data directory exists before serving traffic."""
-    _ = app
-    data_dir = Path("data")
-    data_dir.mkdir(parents=True, exist_ok=True)
+    """Run CoreShell bootstrap then serve traffic (state lives on app.state only)."""
+    settings = get_settings()
+    config_path = Path(settings.atlas_config_path)
+    shell = CoreShell(settings=settings, config_path=config_path)
+    shell.ensure_data_dir()
+    shell.load_file_config()
+    shell.apply_migrations()
+    app.state.core_shell = shell
+    app.state.lm_studio_reachable = await shell.probe_lm_studio()
     yield
 
 
@@ -32,6 +39,7 @@ def create_app() -> FastAPI:
         allow_headers=["*"],
     )
     app.include_router(health.router, prefix="/api", tags=["health"])
+    app.include_router(core_status.router, prefix="/api/core", tags=["core"])
     return app
 
 

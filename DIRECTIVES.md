@@ -12,11 +12,16 @@
 - **Shipped:** `backend/` FastAPI app + Alembic + SQLite path; `frontend/` Vite React TS + Tailwind v4 (dark); `README.md`; repo layout for core / plugins / dashboard.
 - **Closed:** 2026-03-29
 
+### D002 — Implement Core Shell Initialization
+- **Taskmaster:** task `2` — `done`
+- **Shipped:** `CoreShell` (JSON config `data/atlas.config.json`, Alembic `d002` tables `log_entries` / `plugins` / `shell_kv`, LM Studio HTTP probe); `GET /api/core/status`; example `backend/config/atlas.config.example.json`. No `users` table (out of scope: multi-user auth).
+- **Closed:** 2026-03-29
+
 ---
 
 ## 🔄 In Progress
 
-*(none — pick up D002 when ready)*
+*(none — pick up D003 when ready)*
 
 ---
 
@@ -24,7 +29,6 @@
 
 | Directive | Taskmaster | Title |
 |-----------|------------|--------|
-| D002 | 2 | Implement Core Shell Initialization |
 | D003 | 3 | Design Plugin Engine Architecture |
 | D004 | 4 | Implement LM Studio AI Client Adapter |
 | D005 | 5 | Build Real-Time Data Layer |

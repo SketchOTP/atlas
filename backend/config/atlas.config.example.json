@@ -1,0 +1,6 @@
+{
+  "lm_studio": {
+    "base_url": "http://127.0.0.1:1234/v1",
+    "health_timeout_seconds": 2.0
+  }
+}
